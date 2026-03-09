@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aadu Puli Aatam - The Game</title>
+    <link
+      rel="stylesheet"
+      href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container text-center">
+      <h1 class="game-title">
+        Aadu Puli Aatam <small>(Goats vs Tigers)</small>
+      </h1>
+
+      <div class="menu">
+        <div class="row">
+          <div class="col-xs-3">
+            <b>Goats:</b> <span id="goatScore">0</span>/15
+          </div>
+          <div class="col-xs-3">
+            <b>Killed:</b> <span id="goatKill">0</span>/5
+          </div>
+          <div class="col-xs-3">
+            <b>Turn:</b>
+            <span id="turnDisplay" class="label label-success">GOAT</span>
+          </div>
+          <div class="col-xs-3 action-buttons">
+            <button
+              id="rulesBtn"
+              class="btn btn-info btn-sm"
+              onclick="showRules()"
+            >
+              RULES
+            </button>
+            <button
+              id="resetBtn"
+              class="btn btn-danger btn-sm"
+              onclick="resetGame()"
+            >
+              RESET
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="game-container">
+        <canvas id="myCanvas" width="1100" height="600"></canvas>
+
+        <div id="gameOverScreen">
+          <h1 id="winnerMsg">TIGERS WIN!</h1>
+          <p>Press Reset to play again.</p>
+        </div>
+
+        <div id="rulesModal" class="custom-modal">
+          <div class="modal-content">
+            <span class="close-btn" onclick="hideRules()">&times;</span>
+            <h2>📜 Rules of Aadu Puli Aatam</h2>
+            <hr />
+            <ul class="rules-list">
+              <li>
+                <b>🎯 Objective:</b> The 3 Tigers must capture 5 Goats to win.
+                The 15 Goats must trap all 3 Tigers so they cannot make a legal
+                move to win.
+              </li>
+              <li>
+                <b>🐐 Phase 1 (Placement):</b> Players take turns. Goats are
+                placed one by one on empty intersections. Tigers can move or
+                capture during this phase, but Goats can only be placed.
+              </li>
+              <li>
+                <b>🏃 Phase 2 (Movement):</b> Once all 15 Goats are placed, they
+                can slide along the lines to any adjacent empty intersection.
+              </li>
+              <li>
+                <b>🐅 Capturing:</b> A Tiger captures a Goat by jumping over it
+                in a straight line to an empty spot immediately behind the Goat.
+                Goats cannot capture Tigers.
+              </li>
+              <li>
+                <b>⚠️ Restrictions:</b> Tigers cannot jump over multiple Goats
+                at once, and they cannot jump over other Tigers.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <img src="tiger.png" id="tigerImage" style="display: none" />
+    <img src="goat.png" id="goatImage" style="display: none" />
+
+    <script src="script.js"></script>
+  </body>
+</html>

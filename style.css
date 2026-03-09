@@ -1,0 +1,121 @@
+body {
+  background-color: #ecf0f1;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Title Styling */
+.game-title {
+  color: #2c3e50;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-top: 20px;
+  margin-bottom: 15px;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+}
+.game-title small {
+  color: #caa472;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+/* Menu Styling */
+.menu {
+  background: #2c3e50;
+  color: white;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+#turnDisplay {
+  font-size: 1.3em;
+}
+.action-buttons button {
+  margin: 0 5px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+/* Game Board */
+.game-container {
+  position: relative;
+  display: inline-block;
+}
+#myCanvas {
+  background-color: #fffef0;
+  border: 8px solid #caa472;
+  border-radius: 15px;
+  cursor: crosshair;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* Overlays */
+#gameOverScreen {
+  display: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0, 0, 0, 0.9);
+  color: #f1c40f;
+  padding: 50px;
+  border-radius: 20px;
+  border: 5px solid #f1c40f;
+  z-index: 100;
+  text-align: center;
+}
+
+/* Rules Modal Styling */
+.custom-modal {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  z-index: 200;
+  border-radius: 15px;
+}
+.modal-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #fffef0;
+  padding: 30px 40px;
+  border-radius: 15px;
+  border: 5px solid #2c3e50;
+  width: 85%;
+  max-width: 650px;
+  text-align: left;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+}
+.modal-content h2 {
+  color: #2c3e50;
+  margin-top: 0;
+  font-weight: bold;
+}
+.close-btn {
+  float: right;
+  font-size: 32px;
+  font-weight: bold;
+  cursor: pointer;
+  color: #e74c3c;
+  line-height: 1;
+  transition: 0.2s;
+}
+.close-btn:hover {
+  color: #c0392b;
+  transform: scale(1.1);
+}
+.rules-list {
+  padding-left: 20px;
+}
+.rules-list li {
+  margin-bottom: 12px;
+  font-size: 1.15em;
+  color: #34495e;
+  line-height: 1.5;
+}
